@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REVJM Agency - Gestión privada para creadoras 18+</title>
+  <meta name="description" content="REVJM Agency gestiona la parte operativa para creadoras adultas. Tú mandas el contenido y nosotros nos encargamos del resto." />
+  <meta name="theme-color" content="#07111f" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1728;
+      --card: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.12);
+      --text: #eef2ff;
+      --muted: #b5bfd6;
+      --accent: #b8a37b;
+      --accent-2: #e8d8b4;
+      --success: #9ae6b4;
+      --danger: #ff9c9c;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(184, 163, 123, 0.18), transparent 32%),
+        linear-gradient(180deg, #081221 0%, #050a12 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 10, 18, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, rgba(184,163,123,0.18), rgba(255,255,255,0.06));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      color: var(--accent-2);
+      font-size: 14px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero { padding: 72px 0 52px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel, .card, .form-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::after {
+      content: '';
+      position: absolute;
+      inset: auto -120px -120px auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(184,163,123,0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      color: var(--accent-2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.08; }
+    h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      max-width: 12ch;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: clamp(28px, 3vw, 38px);
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    p { margin: 0; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.78;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: linear-gradient(135deg, var(--accent), #8d7651); color: #120d08; }
+    .button-secondary { background: rgba(255,255,255,0.04); color: var(--text); border-color: rgba(255,255,255,0.12); }
+
+    .side { display: grid; gap: 18px; }
+    .card { padding: 28px; }
+    .card p, .card li { color: var(--muted); line-height: 1.78; }
+    .card ul {
+      margin: 18px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .section { padding: 42px 0 24px; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.78;
+      margin-top: 0;
+    }
+
+    .grid-3, .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card, .step { padding: 30px; min-height: 100%; }
+    .service-card p, .step p { line-height: 1.78; color: var(--muted); }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      background: rgba(184,163,123,0.18);
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    .form-wrap {
+      padding: 36px;
+      margin-top: 6px;
+    }
+
+    .form-intro {
+      color: var(--muted);
+      line-height: 1.78;
+      margin-bottom: 30px;
+      max-width: 70ch;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 14px 16px;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    textarea { min-height: 148px; resize: vertical; }
+
+    input::placeholder, textarea::placeholder { color: #8892ab; }
+    input:focus, textarea:focus {
+      border-color: rgba(184,163,123,0.8);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .checks {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+      margin-bottom: 26px;
+    }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .check input {
+      width: 18px;
+      min-height: 18px;
+      height: 18px;
+      padding: 0;
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hidden {
+      position: absolute !important;
+      left: -9999px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    footer {
+      padding: 36px 0 46px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 56px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-3, .process-grid, .form-grid { grid-template-columns: 1fr; }
+      .panel, .card, .form-wrap { padding: 26px; }
+      .hero { padding-top: 48px; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="REVJM Agency">
+        <span class="brand-mark">RA</span>
+        <span>REVJM Agency</span>
+      </a>
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#solicitud">Solicitud</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="panel">
+          <span class="eyebrow">Gestión privada 18+</span>
+          <h1>Tú mandas el contenido. Nosotros nos encargamos de lo demás.</h1>
+          <p class="lead">
+            En <strong>REVJM Agency</strong> llevamos la parte operativa para que tú no tengas que estar pendiente del día a día.
+            Tú envías fotos y vídeos. Nosotros organizamos, gestionamos mensajes, llevamos la continuidad y nos ocupamos del trabajo pesado.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#solicitud">Enviar solicitud</a>
+            <a class="button button-secondary" href="#proceso">Ver cómo trabajamos</a>
+          </div>
+        </div>
+
+        <div class="side">
+          <article class="card">
+            <h3>Qué hacemos</h3>
+            <ul>
+              <li>Gestión diaria de mensajes y atención.</li>
+              <li>Organización del material y continuidad.</li>
+              <li>Planificación operativa y seguimiento.</li>
+              <li>Trabajo privado, serio y sin improvisar.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Qué necesitas tú</h3>
+            <p>
+              Ser mayor de edad, enviar material con constancia y querer trabajar con claridad.
+              No buscamos hacerte perder tiempo ni cargarte con más tareas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Servicios</span>
+          <h2>Un sistema simple y profesional</h2>
+          <p>
+            La idea es quitarte carga. Tú produces el contenido y nosotros llevamos la ejecución para que no tengas que responder, ordenar o revisar cada detalle por tu cuenta.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card service-card">
+            <h3>Gestión operativa</h3>
+            <p>Nos encargamos del trabajo diario para que tu atención se centre en producir y no en perseguir cada tarea.</p>
+          </article>
+          <article class="card service-card">
+            <h3>Orden y continuidad</h3>
+            <p>Damos estructura al material, mantenemos constancia y evitamos que todo dependa de improvisar cada semana.</p>
+          </article>
+          <article class="card service-card">
+            <h3>Trato privado</h3>
+            <p>Buscamos una colaboración seria, discreta y clara desde el principio, sin promesas vacías ni desorden.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Proceso</span>
+          <h2>Así trabajamos</h2>
+          <p>
+            Queremos que tu parte sea sencilla. Si encaja el perfil, el objetivo es que tú mandes el material y nosotros llevemos la gestión diaria.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="card step">
+            <div class="step-number">01</div>
+            <h3>Solicitud</h3>
+            <p>Nos envías tus datos básicos para revisar el perfil y poder contactarte de forma directa.</p>
+          </article>
+          <article class="card step">
+            <div class="step-number">02</div>
+            <h3>Revisión</h3>
+            <p>Valoramos tu situación actual, plataformas y si encaja el tipo de colaboración que buscamos.</p>
+          </article>
+          <article class="card step">
+            <div class="step-number">03</div>
+            <h3>Operativa</h3>
+            <p>Si todo encaja, tú mandas el material y nosotros nos ocupamos de la parte operativa para descargar tu trabajo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solicitud">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Solicitud privada</span>
+          <h2>Déjanos tus datos</h2>
+          <p>
+            Formulario corto. Solo pedimos lo mínimo para valorar el perfil y poder contactarte.
+          </p>
+        </div>
+
+        <div class="form-wrap">
+          <p class="form-intro">
+            Si tu perfil encaja, te responderemos por correo o WhatsApp. Rellena los datos con información real.
+          </p>
+
+          <form id="applicationForm" action="https://formsubmit.co/revjmshop@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva solicitud - REVJM Agency" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" id="nextUrl" value="" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="fullName">Nombre y apellidos</label>
+                <input id="fullName" name="Nombre y apellidos" type="text" placeholder="Nombre completo" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="stageName">Nombre artístico</label>
+                <span class="hint">Si usas uno</span>
+                <input id="stageName" name="Nombre artístico" type="text" placeholder="Si usas uno" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="age">Edad</label>
+                <input id="age" name="Edad" type="number" min="18" max="99" placeholder="18" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="birthDate">Fecha de nacimiento</label>
+                <input id="birthDate" name="Fecha de nacimiento" type="text" placeholder="dd/mm/aaaa" inputmode="numeric" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="tuemail@correo.com" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="phone">Teléfono o WhatsApp</label>
+                <input id="phone" name="Teléfono o WhatsApp" type="text" placeholder="Contacto directo" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="country">País</label>
+                <input id="country" name="País" type="text" placeholder="País" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="city">Ciudad</label>
+                <input id="city" name="Ciudad" type="text" placeholder="Ciudad" required />
+              </div>
+
+              <div class="field full">
+                <label class="label" for="instagram">Instagram</label>
+                <input id="instagram" name="Instagram" type="text" placeholder="@usuario o enlace" />
+              </div>
+
+              <div class="field full">
+                <label class="label" for="platforms">Plataformas actuales</label>
+                <input id="platforms" name="Plataformas actuales" type="text" placeholder="OnlyFans, Instagram, X, Fansly u otras" />
+              </div>
+
+              <div class="field full">
+                <label class="label" for="extraNotes">Información adicional</label>
+                <textarea id="extraNotes" name="Información adicional" placeholder="Cuéntanos solo lo importante"></textarea>
+              </div>
+            </div>
+
+            <div class="checks">
+              <label class="check">
+                <input type="checkbox" id="adultCheck" required />
+                <span>Confirmo que soy mayor de 18 años.</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" required />
+                <span>Acepto el tratamiento de mis datos para valorar la solicitud. <a href="privacy.html">Política de privacidad</a>.</span>
+              </label>
+            </div>
+
+            <div>
+              <button class="button button-primary" type="submit">Enviar solicitud</button>
+            </div>
+
+            <p class="footer-note">
+              Al enviar, se abrirá el flujo de envío del formulario y la solicitud llegará al correo de la agencia.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> REVJM Agency</div>
+      <a href="privacy.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const form = document.getElementById('applicationForm');
+    const nextUrl = document.getElementById('nextUrl');
+    nextUrl.value = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}gracias.html`;
+
+    form.addEventListener('submit', (event) => {
+      const age = Number(document.getElementById('age').value);
+      if (Number.isNaN(age) || age < 18) {
+        event.preventDefault();
+        alert('Solo se aceptan solicitudes de personas mayores de 18 años.');
+        return;
+      }
+    });
+  </script>
+</body>
+</html>
